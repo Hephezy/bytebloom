@@ -25,9 +25,6 @@ The project is currently maintained independently and is evolving toward a colla
 ![GraphQL](https://img.shields.io/badge/GraphQL-API-e10098?logo=graphql)
 ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.x-38b2ac?logo=tailwind-css)
 
-A modern full-stack blog application built with a **monorepo architecture**.
-The project demonstrates how to build a scalable blog system using **Next.js (TypeScript + TailwindCSS)** for the frontend and **Express.js (TypeScript + GraphQL)** for the backend.
-
 ---
 
 ## 📌 Features
