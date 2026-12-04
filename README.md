@@ -1,5 +1,3 @@
-# 📝 Full-Stack Blog Website (Monorepo)
-
 # 🌱 ByteBloom
 
 ### An Open-Source Full-Stack Blogging Platform
