@@ -6,7 +6,7 @@ ByteBloom is a full-stack blogging platform built to provide a simple, modern, a
 
 The project demonstrates how modern web technologies can work together to build a scalable content platform, with GraphQL powering communication between the frontend and backend.
 
-**Live Demo:** [https://bytebloom-theta.vercel.app](https://bytebloom-theta.vercel.app)
+**Live Demo:** [https://bytebloom.marpel.dev/](https://bytebloom.marpel.dev/)
 
 ## ✨ Features
 
