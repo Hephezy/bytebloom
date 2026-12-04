@@ -1,5 +1,25 @@
 # 📝 Full-Stack Blog Website (Monorepo)
 
+# 🌱 ByteBloom
+
+### An Open-Source Full-Stack Blogging Platform
+
+ByteBloom is an open-source, full-stack blogging platform built with modern web technologies. It provides a foundation for creating, publishing, and managing content while exploring practical approaches to building modern, scalable web applications.
+
+Built with Next.js, TypeScript, Express.js, GraphQL, Apollo Server, and Prisma, ByteBloom brings together a modern frontend and backend architecture in a single monorepo.
+
+The project is currently maintained independently and is evolving toward a collaborative open-source platform where developers can learn, contribute, experiment, and build upon its foundation.
+
+**Our vision:** Make ByteBloom a useful, extensible, and community-driven platform for developers and content creators.
+
+🌐 **Live Demo:** https://bytebloom-theta.vercel.app
+
+📖 **Documentation:** [README](./README.md)
+
+🤝 **Contributing:** [Contribution Guidelines](./CONTRIBUTING.md)
+
+🗺️ **Roadmap:** [Project Roadmap](./ROADMAP.md)
+
 ![Node.js](https://img.shields.io/badge/Node.js-18.x-green?logo=node.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?logo=typescript)
 ![Next.js](https://img.shields.io/badge/Next.js-13-black?logo=next.js)
@@ -120,7 +140,7 @@ mutation {
 
 ```bash
 git clone https://github.com/Hephezy/bytebloom.git
-cd fullstack-blog-monorepo
+cd bytebloom
 ```
 
 ### 2️⃣ Install Dependencies
