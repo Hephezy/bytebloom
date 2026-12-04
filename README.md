@@ -1,197 +1,223 @@
-# 🌱 ByteBloom
 
-### An Open-Source Full-Stack Blogging Platform
 
-ByteBloom is an open-source, full-stack blogging platform built with modern web technologies. It provides a foundation for creating, publishing, and managing content while exploring practical approaches to building modern, scalable web applications.
+# ByteBloom 🌱
 
-Built with Next.js, TypeScript, Express.js, GraphQL, Apollo Server, and Prisma, ByteBloom brings together a modern frontend and backend architecture in a single monorepo.
+ByteBloom is a full-stack blogging platform built to provide a simple, modern, and responsive environment for creating, sharing, and engaging with written content.
 
-The project is currently maintained independently and is evolving toward a collaborative open-source platform where developers can learn, contribute, experiment, and build upon its foundation.
+The project demonstrates how modern web technologies can work together to build a scalable content platform, with GraphQL powering communication between the frontend and backend.
 
-**Our vision:** Make ByteBloom a useful, extensible, and community-driven platform for developers and content creators.
+**Live Demo:** [https://bytebloom-theta.vercel.app](https://bytebloom-theta.vercel.app)
 
-🌐 **Live Demo:** https://bytebloom-theta.vercel.app
+## ✨ Features
 
-📖 **Documentation:** [README](./README.md)
-
-🤝 **Contributing:** [Contribution Guidelines](./CONTRIBUTING.md)
-
-🗺️ **Roadmap:** [Project Roadmap](./ROADMAP.md)
-
-![Node.js](https://img.shields.io/badge/Node.js-18.x-green?logo=node.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?logo=typescript)
-![Next.js](https://img.shields.io/badge/Next.js-13-black?logo=next.js)
-![Express](https://img.shields.io/badge/Express.js-Backend-lightgrey?logo=express)
-![GraphQL](https://img.shields.io/badge/GraphQL-API-e10098?logo=graphql)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3.x-38b2ac?logo=tailwind-css)
-
----
-
-## 📌 Features
-
-- **GraphQL API** powered by Apollo Server (queries + mutations)
-- **Express.js + TypeScript** backend with JWT authentication
-- **Next.js + TypeScript** frontend for fast SSR/SSG rendering
-- **TailwindCSS** with dark/light theme toggle
-- **Monorepo structure** with `client/` and `server/`
-- End-to-end blog features:
-  - Create, read, update, and delete posts
-  - User authentication (signup, login, JWT)
-  - Commenting system
-  - Responsive UI with theme switcher
-
----
+- **User Authentication:** Secure user registration and login using JSON Web Tokens (JWT).
+- **Create and Manage Posts:** Create, read, update, and delete blog posts.
+- **Comments:** Allow users to engage with posts through comments.
+- **GraphQL API:** Efficient data querying and mutations using GraphQL and Apollo Server.
+- **Responsive Design:** Interface designed to work across desktop and mobile devices.
+- **Theme Support:** Light and dark theme experience.
+- **User Profiles:** Retrieve and display user profile information.
 
 ## 🛠️ Tech Stack
 
-### **Frontend (client/)**
+### Frontend
+- [Next.js](https://nextjs.org/)
+- [React](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
 
-- [Next.js](https://nextjs.org/) – React framework with SSR & API routes
-- [TypeScript](https://www.typescriptlang.org/) – Type safety
-- [Apollo Client](https://www.apollographql.com/docs/react/) – GraphQL client
-- [TailwindCSS](https://tailwindcss.com/) – Utility-first styling
-- Theme support (light/dark)
+### Backend
+- [Node.js](https://nodejs.org/)
+- [Express.js](https://expressjs.com/)
+- [GraphQL](https://graphql.org/)
+- [Apollo Server](https://www.apollographql.com/docs/apollo-server/)
 
-### **Backend (server/)**
+### Database and ORM
+- [PostgreSQL](https://www.postgresql.org/)
+- [Prisma](https://www.prisma.io/) — Type-safe database ORM.
 
-- [Express.js](https://expressjs.com/) – Web framework
-- [TypeScript](https://www.typescriptlang.org/) – Static typing
-- [Apollo Server](https://www.apollographql.com/docs/apollo-server/) – GraphQL API
-- [Prisma](https://www.prisma.io/) – Database ORM/ODM
-- [JWT](https://jwt.io/) – Authentication
+### Authentication
+- JSON Web Tokens (JWT)
 
----
+## 📁 Project Structure
 
-## 📂 Project Structure
-
-```bash
-├── client/ # Next.js frontend
-│ ├── app/
-│ ├── components/
-│ └── ...
-│
-├── server/ # Express backend
-│ ├── src/
-│ │ ├── prisma
-│ │ ├── resolvers/
-│ │ ├── models/
-│ │ └── index.ts
-│ └── ...
-│
-├── docker-compose.yml
-├── package.json
+```text
+bytebloom/
+├── client/              # Next.js frontend application
+├── server/              # Express and GraphQL backend
+├── docker-compose.yml   # Docker configuration
+├── package.json         # Project scripts and dependencies
 └── README.md
 ```
 
----
+## 🚀 Why GraphQL?
 
-## 🔮 Why GraphQL?
+ByteBloom uses GraphQL to provide a flexible and efficient way for the frontend to communicate with the backend.
 
-Traditional REST APIs often lead to **over-fetching** or **under-fetching** data.
-This project uses **GraphQL** to:
+Instead of requiring multiple REST endpoints, clients can request exactly the data they need through a single GraphQL API.
 
-- Define a strict schema (`Post`, `User`, `Comment`) so frontend and backend share the same contract.
-- Fetch **only what’s needed** using queries like `getPosts`, `getPostById`, `getUserProfile`.
-- Mutate state predictably with operations like `createPost`, `addComment`, `registerUser`.
-- Handle **nested data** easily (e.g., fetch a post _with its comments and author_ in one request).
+This approach helps make data fetching more predictable and provides a foundation for expanding the platform as new features are introduced.
 
-With TypeScript + Apollo Client, the entire flow becomes **type-safe, predictable, and efficient**.
+## 📌 Example GraphQL Operations
 
----
+The API supports operations such as:
 
-## 📜 Example GraphQL Operations
+### Queries
+- `getPosts` — Retrieve available blog posts.
+- `getPostById` — Retrieve a specific post.
+- `getUserProfile` — Retrieve user profile information.
 
-### Query all posts
+### Mutations
+- `createPost` — Create a new blog post.
+- `addComment` — Add a comment to a post.
+- `registerUser` — Register a new user.
 
-```graphql
-query {
-  getPosts {
-    id
-    title
-    content
-    author {
-      username
-    }
-  }
-}
-```
+For the exact query fields, arguments, and response structures, refer to the GraphQL schema in the server application.
 
-### Create a new post
+## ⚙️ Getting Started
 
-```graphql
-mutation {
-  createPost(input: { title: "Hello GraphQL", content: "My first blog post" }) {
-    id
-    title
-  }
-}
-```
+Follow these steps to run ByteBloom locally.
 
----
+### Prerequisites
 
-## 🚀 Getting Started
+Make sure you have the following installed:
 
-### 1️⃣ Clone Repo
+- [Node.js 18.x or later](https://nodejs.org/)
+- npm
+- [PostgreSQL](https://www.postgresql.org/)
+- Git
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Hephezy/bytebloom.git
 cd bytebloom
 ```
 
-### 2️⃣ Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3️⃣ Run Both Frontend & Backend Together
-
-Thanks to concurrently, you can spin up both services in one command:
+If the frontend and backend are managed separately, install their dependencies in their respective directories:
 
 ```bash
+cd client
+npm install
+
+cd ../server
+npm install
+```
+
+### 3. Configure Environment Variables
+
+Create the appropriate environment file in the backend directory, using the variable names expected by the application.
+
+At minimum, configure your PostgreSQL connection string:
+
+```env
+DATABASE_URL="postgresql://username:password@localhost:5432/bytebloom"
+```
+
+Replace the username, password, host, port, and database name with your actual PostgreSQL credentials.
+
+Configure any additional environment variables required by the application, such as the JWT secret.
+
+**Important:** Never commit real credentials, database passwords, or secret keys to the repository. Add environment files containing secrets to `.gitignore`.
+
+### 4. Set Up the Database
+
+Make sure your PostgreSQL server is running and the database exists.
+
+Run the Prisma commands configured for the project to generate the Prisma Client and apply the database schema.
+
+For example, if the project uses Prisma migrations:
+
+```bash
+npx prisma generate
+npx prisma migrate dev
+```
+
+Run these commands from the directory containing the Prisma schema and the relevant Prisma dependencies.
+
+### 5. Start the Application
+
+Start the backend and frontend using the development scripts configured in their respective `package.json` files.
+
+For example:
+
+```bash
+# Start the backend
+cd server
 npm run dev
 ```
 
-Or run separately if needed:
+In a separate terminal:
 
 ```bash
-# Backend
-cd server && npm run dev
-
-# Frontend
-cd client && npm run dev
-
+# Start the frontend
+cd client
+npm run dev
 ```
 
-### 4️⃣ Open in Browser
+The application should be available at:
 
-```bash
-Frontend: http://localhost:3000
-Backend Playground: http://localhost:4000/graphql
-```
+- **Frontend:** http://localhost:3000
+- **GraphQL Playground/API:** http://localhost:4000/graphql
 
-## 🌍 Deployment
+The actual ports may differ depending on your environment configuration.
 
-- **Frontend** → [Vercel](https://vercel.com/) or [Netlify](https://www.netlify.com/)
-- **Backend** → [Render](https://render.com/), [Railway](https://railway.app/), or [Heroku](https://www.heroku.com/)
-- **Database** → [PostgreSQL on Supabase](https://supabase.com/) or [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
+## ☁️ Deployment
 
-## Contributing
+ByteBloom can be deployed using services that support its frontend, backend, and PostgreSQL database requirements.
 
-Contributions are welcome! Whether you're fixing bugs,
-improving documentation, or proposing new features,
-your help is appreciated.
+Possible hosting options include:
 
-Please read our [Contributing Guide](./CONTRIBUTING.md)
-before submitting a pull request.
+- **Frontend:** [Vercel](https://vercel.com/)
+- **Backend:** [Render](https://render.com/) or [Railway](https://railway.app/)
+- **Database:** PostgreSQL hosted through [Supabase](https://supabase.com/) or [Railway](https://railway.app/)
 
-## Roadmap
+Ensure that the production environment variables are configured correctly and that the backend can securely connect to the production PostgreSQL database.
 
-Check out our [Project Roadmap](./ROADMAP.md)
-to see what's planned for ByteBloom and where the
-project is heading.
+## 🤝 Contributing
 
-## 📢 Author
+Contributions, suggestions, bug reports, and feature requests are welcome.
 
-Built with ❤️ by Oluwapelumi Martins
-Follow me on LinkedIn → [LinkedIn](https://www.linkedin.com/in/pelumi-martins3) for progress updates.
+ByteBloom is currently maintained primarily by its creator, and the long-term goal is to grow it into a community-driven open-source project.
+
+If you would like to contribute:
+
+1. Read the [Contributing Guide](./CONTRIBUTING.md).
+2. Check the [Project Roadmap](./ROADMAP.md) for planned improvements.
+3. Fork the repository.
+4. Create a feature branch.
+5. Make your changes and test them.
+6. Submit a pull request with a clear description of your contribution.
+
+Please open an issue before starting significant changes so that proposed work can be discussed.
+
+## 🗺️ Roadmap
+
+ByteBloom is an evolving project. Planned improvements include:
+
+- Improving application stability and security.
+- Expanding automated testing and code quality checks.
+- Improving developer documentation and onboarding.
+- Enhancing the blogging and user experience.
+- Encouraging external contributions and community collaboration.
+- Exploring additional features and integrations.
+
+See [ROADMAP.md](./ROADMAP.md) for more details.
+
+## 👨‍💻 Author
+
+**Hephezy**
+
+- GitHub: [@Hephezy](https://github.com/Hephezy)
+- Project Repository: [ByteBloom](https://github.com/Hephezy/bytebloom)
+
+---
+
+If you find ByteBloom interesting, consider giving the repository a ⭐ on GitHub. Contributions and feedback are always appreciated.
+
