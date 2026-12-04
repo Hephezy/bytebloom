@@ -161,10 +161,20 @@ Backend Playground: http://localhost:4000/graphql
 - **Backend** → [Render](https://render.com/), [Railway](https://railway.app/), or [Heroku](https://www.heroku.com/)
 - **Database** → [PostgreSQL on Supabase](https://supabase.com/) or [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)
 
-## 🤝 Contributing
+## Contributing
 
-Contributions, issues, and feature requests are welcome!
-Feel free to fork this repo and submit a PR.
+Contributions are welcome! Whether you're fixing bugs,
+improving documentation, or proposing new features,
+your help is appreciated.
+
+Please read our [Contributing Guide](./CONTRIBUTING.md)
+before submitting a pull request.
+
+## Roadmap
+
+Check out our [Project Roadmap](./ROADMAP.md)
+to see what's planned for ByteBloom and where the
+project is heading.
 
 ## 📢 Author
 
